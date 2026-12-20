@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --stone-canvas: #F8F7F4;
+  --stone-surface: #FFFFFF;
+  --stone-muted: #F1EFEA;
+  --stone-border: #E4E0D8;
+  --forest: #1F4238;
+  --forest-dark: #152E27;
+  --forest-soft: #E9F0EC;
+  --terracotta: #B66A4B;
+  --terracotta-soft: #F6EBE5;
+  --linen: #C9B8A3;
+  --ink: #1C2321;
+  --ink-muted: #505D58;
+}
+
+@theme inline {
+  --color-stone-canvas: var(--stone-canvas);
+  --color-stone-surface: var(--stone-surface);
+  --color-stone-muted: var(--stone-muted);
+  --color-stone-border: var(--stone-border);
+  --color-forest: var(--forest);
+  --color-forest-dark: var(--forest-dark);
+  --color-forest-soft: var(--forest-soft);
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-soft: var(--terracotta-soft);
+  --color-linen: var(--linen);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--stone-canvas);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Subtle paper grain utility for editorial surfaces */
+.surface-paper {
+  background-color: var(--stone-surface);
+  border: 1px solid var(--stone-border);
+  box-shadow: 0 1px 2px rgba(28, 35, 33, 0.04), 0 8px 24px -16px rgba(28, 35, 33, 0.08);
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(80, 93, 88, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 66, 56, 0.45);
+}
+
+/* Print styles for French Note d'honoraires (A4 clean invoice) */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-invoice {
+    display: block !important;
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}

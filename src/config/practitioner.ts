@@ -1,0 +1,65 @@
+/**
+ * Configuration centralisée du cabinet d'étiopathie.
+ * Modifiez uniquement ce fichier pour personnaliser l'ensemble du site vitrine
+ * et des documents générés dans /gestion (notes d'honoraires, courriers, JSON-LD).
+ */
+export const PRACTITIONER = {
+  firstName: "Claire",
+  lastName: "Moreau",
+  fullName: "Claire Moreau",
+  title: "Étiopathe D.E.",
+  subtitle: "Diplômée de la Faculté d'Étiopathie de Rennes — Membre du Registre National des Étiopathes (RNE)",
+  faculty: "Faculté d'Étiopathie de Rennes",
+  graduationYear: 2018,
+  studyYears: 6,
+  rneNumber: "RNE-44-0872",
+  siret: "842 915 430 00024",
+  apeCode: "8690F — Activités de santé humaine non classées ailleurs",
+  city: "Nantes",
+  postalCode: "44000",
+  department: "Loire-Atlantique",
+  region: "Pays de la Loire",
+  neighborhood: "Quartier Graslin — Centre-ville",
+  addressLine1: "14 rue Crébillon",
+  addressLine2: "Rez-de-chaussée sur cour — Accès PMR",
+  fullAddress: "14 rue Crébillon, 44000 Nantes",
+  nearbyCities: [
+    "Rezé",
+    "Saint-Herblain",
+    "Orvault",
+    "Vertou",
+    "Saint-Sébastien-sur-Loire",
+    "Carquefou",
+    "Bouguenais",
+  ],
+  coordinates: {
+    lat: 47.2138,
+    lng: -1.5608,
+  },
+  phoneDisplay: "02 40 89 34 12",
+  phoneHref: "tel:+33240893412",
+  email: "cabinet@clairemoreau-etiopathe.fr",
+  siteUrl: "https://clairemoreau-etiopathe.fr",
+  bookingExternalLabel: "Agenda en ligne du cabinet",
+  transport: [
+    "Tramway Ligne 1 — Arrêt Médiathèque (3 min à pied)",
+    "Tramway Lignes 2 & 3 — Arrêt Commerce (4 min à pied)",
+    "Parking souterrain Graslin ou Médiathèque à 150 m",
+    "Cabinet au rez-de-chaussée, plain-pied accessible PMR & poussettes",
+  ],
+  hours: [
+    { day: "Lundi", slots: "08h30 – 19h30", open: true },
+    { day: "Mardi", slots: "08h30 – 19h30", open: true },
+    { day: "Mercredi", slots: "09h00 – 18h30", open: true },
+    { day: "Jeudi", slots: "08h30 – 19h30", open: true },
+    { day: "Vendredi", slots: "08h30 – 19h00", open: true },
+    { day: "Samedi", slots: "09h00 – 13h00", open: true },
+    { day: "Dimanche", slots: "Fermé", open: false },
+  ],
+  paymentMethods: ["Carte bancaire", "Chèque", "Espèces"],
+  tvaNotice: "TVA non applicable, art. 293 B du CGI — Acte hors nomenclature Sécurité sociale.",
+  demoCredentials: {
+    email: "claire.moreau@cabinet-etiopathie.fr",
+    pin: "ETIO2026",
+  },
+} as const;
